@@ -1,0 +1,94 @@
+{
+  "modul": "zemin",
+  "baslik": "Sıvılaşma Riski Tahmini",
+  "gorev": "siniflandirma",
+  "hedef": "sivilasma",
+  "birim": "",
+  "olcut": "accuracy",
+  "girdiler": [
+    {
+      "ad": "PGA_g",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.2,
+      "max": 0.4,
+      "medyan": 0.3
+    },
+    {
+      "ad": "derinlik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.5,
+      "max": 15.0,
+      "medyan": 7.5
+    },
+    {
+      "ad": "gwt_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.0,
+      "max": 3.0,
+      "medyan": 2.5
+    },
+    {
+      "ad": "N1_60",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 2.3,
+      "max": 120.5,
+      "medyan": 29.15
+    },
+    {
+      "ad": "ince_dane_yuzde",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 0.0,
+      "max": 37.0,
+      "medyan": 9.0
+    },
+    {
+      "ad": "sigma_v_eff_kPa",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 20.5,
+      "max": 167.5,
+      "medyan": 90.9
+    }
+  ],
+  "siniflar": {
+    "0": "Sıvılaşma beklenmiyor",
+    "1": "Sıvılaşma riski var"
+  },
+  "cv": {
+    "accuracy": 0.912751677852349,
+    "recall_pozitif": 0.8793103448275862,
+    "precision_pozitif": 0.8947368421052632
+  },
+  "taban": {
+    "accuracy": 0.610738255033557,
+    "recall_pozitif": 0.0,
+    "precision_pozitif": 0.0
+  },
+  "algoritma": "Gradient Boosting",
+  "parametreler": {
+    "on_isleme": "StandardScaler",
+    "cv": "GroupKFold(5), gruplama=sondaj_no",
+    "n_estimators": 200,
+    "learning_rate": 0.05,
+    "max_depth": 2,
+    "subsample": 1.0,
+    "random_state": 0
+  },
+  "n_egitim": 298,
+  "sinirlar": [
+    "Model yapay sondaj verileriyle eğitilmiş olup gerçek geoteknik incelemenin yerine geçemez.",
+    "Eğitimde bulunmayan zemin ve deprem koşullarında sıvılaşan tabakaları yakalama oranı düşebilir.",
+    "SPT ve yeraltı su seviyesi ölçümlerindeki hatalar risk sınıflandırmasını etkileyebilir."
+  ],
+  "veri_ozeti": "32dcf8256f74a197753e951287ea51f03ef58215921f2833b6c05c408a8f8ddf",
+  "paket_no": 2022232034,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-10"
+}
