@@ -1,0 +1,101 @@
+{
+  "modul": "sehim",
+  "baslik": "Kiriş Sehim Tahmini",
+  "gorev": "regresyon",
+  "hedef": "sehim_mm",
+  "birim": "mm",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "malzeme",
+      "tip": "kategori",
+      "secenekler": [
+        "Ahşap",
+        "Beton",
+        "Çelik"
+      ],
+      "varsayilan": "Çelik"
+    },
+    {
+      "ad": "kesit_tipi",
+      "tip": "kategori",
+      "secenekler": [
+        "Dikdörtgen",
+        "HEA",
+        "IPE",
+        "T-Kesit"
+      ],
+      "varsayilan": "HEA"
+    },
+    {
+      "ad": "aciklik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 2.1,
+      "max": 12.0,
+      "medyan": 7.4
+    },
+    {
+      "ad": "yayili_yuk_kNm",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 5.1,
+      "max": 79.9,
+      "medyan": 41.650000000000006
+    },
+    {
+      "ad": "noktasal_yuk_kN",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 149.6,
+      "medyan": 58.95
+    },
+    {
+      "ad": "kesit_genislik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.1,
+      "max": 0.4,
+      "medyan": 0.24
+    },
+    {
+      "ad": "kesit_yukseklik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.2,
+      "max": 0.8,
+      "medyan": 0.54
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 4.444457071090116,
+    "rmse": 7.765168874589305,
+    "r2": 0.9100485582718246
+  },
+  "taban": {
+    "mae": 19.965508875,
+    "rmse": 25.957787867379814,
+    "r2": -0.005174994747001671
+  },
+  "algoritma": "Ridge + log hedef",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder + StandardScaler",
+    "hedef_donusumu": "log",
+    "cv": "KFold(5, shuffle=True, random_state=42)",
+    "alpha": 2.0
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Model yapay kiriş verileriyle eğitilmiş olup gerçek elemanlarda yapılacak mühendislik hesabının yerini tutmaz.",
+    "Alışılmadık mesnet koşulları, farklı kesit tipleri ve eğitim aralığı dışındaki yüklerde tahminler sapabilir.",
+    "Çatlama, sünme ve uzun süreli malzeme davranışı gibi tüm etkiler girdi olarak temsil edilmemiştir."
+  ],
+  "veri_ozeti": "f4be3fa9566fb4ea5e783d6c43cfe4a722a5a292a714af9e0bacc72ca24d7a56",
+  "paket_no": 2022232034,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-10"
+}
